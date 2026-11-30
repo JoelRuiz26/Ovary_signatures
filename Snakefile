@@ -238,6 +238,11 @@ rule rev_ora_by_direction:
     output: REV + "consensus/ORA_GO_consensus_by_direction.tsv"
     shell: "Rscript {RSRC}/9_1_2_ORA_by_direction.R"
 
+rule rev_fano_figure:
+    input: FANO, ALLGENES
+    output: expand(REV + "consensus/Figure_S_fano.{e}", e=["pdf", "png"]), REV + "consensus/fano_tests_figure.tsv"
+    shell: "Rscript {RSRC}/9_1_3_Figure_fano.R"
+
 rule rev_prioritization_sensitivity:
     input: CORE_MRA, REGULON, ELBOW_TAB, DEP_CORE, DEP_CACHE, CANDIDATES
     output:
@@ -252,6 +257,31 @@ rule rev_lineage_selectivity:
         REV + "prioritization/lineage_selectivity_candidates.tsv", REV + "prioritization/ovarian_cell_lines.tsv",
         expand(REV + "prioritization/Figure_S_lineage.{e}", e=["pdf", "png"])
     shell: "Rscript {RSRC}/9_2_2_Lineage_selectivity.R"
+
+rule rev_lineage_genome_wide:
+    input: CRISPR, CANDIDATES
+    output: REV + "prioritization/lineage_selectivity_genome.tsv"
+    shell: "Rscript {RSRC}/9_2_3_Lineage_genome_wide.R"
+
+rule rev_cdk2_ccne1:
+    input: CRISPR, DEPMAP + "OmicsCNGene.csv", DEPMAP_TPM
+    output: REV + "prioritization/cdk2_ccne1_tests.tsv", REV + "prioritization/cdk2_ccne1_ovarian_lines.tsv"
+    shell: "Rscript {RSRC}/9_2_4_CDK2_CCNE1.R"
+
+rule rev_proliferation_baselines:
+    input: CORE_MRA, REGULON, VST, REGULATORS, DEP_CORE, DEP_CACHE
+    output:
+        expand(REV + "prioritization/{f}.tsv",
+               f=["proliferation_baselines", "proliferation_baselines_conditional", "proliferation_baselines_summary"])
+    shell: "Rscript {RSRC}/9_2_5_Proliferation_baselines.R"
+
+rule rev_signature_definition:
+    input:
+        ROOT + "2_DEG_GEO/DEGs_alldsets_GEO.rds", ROOT + "2_DEG_GEO/GEO_ovarian_cancer_RRA_1row.rds",
+        DE_GTEX, DE_AE, ALLGENES, CORE_MRA, REGULON, DEP_CACHE
+    output:
+        REV + "prioritization/signature_definition_sensitivity.tsv", REV + "prioritization/geo_signed_meta_analysis_genes.tsv"
+    shell: "Rscript {RSRC}/9_2_6_Signature_definition.R"
 
 rule rev_export_regulons:
     input: REGULON, CANDIDATES
@@ -269,6 +299,18 @@ rule rev_perturbseq_figure:
     input: REV + "perturbseq/perturbseq_regulon_tests.tsv"
     output: expand(REV + "perturbseq/Figure_S_perturbseq.{e}", e=["pdf", "png"])
     shell: "Rscript {RSRC}/9_3_3_Figure_perturbseq.R"
+
+rule rev_export_control_regulons:
+    input: REGULON
+    output: expand(REV + "perturbseq/{f}.tsv", f=["control_regulons", "control_hallmark_sets", "control_pairs"])
+    shell: "Rscript {RSRC}/9_3_4_Export_control_regulons.R"
+
+rule rev_perturbseq_controls:
+    input:
+        expand(REV + "perturbseq/{f}.tsv", f=["control_regulons", "control_hallmark_sets", "control_pairs", "enriched_regulons"]),
+        expand(REPLOGLE + "{d}_normalized_bulk_01.h5ad", d=["K562_essential", "K562_gwps", "rpe1"])
+    output: REV + "perturbseq/perturbseq_positive_controls.tsv"
+    shell: "python {RSRC}/9_3_5_Perturbseq_positive_controls.py"
 
 # Downloads the candidate GEO series
 rule rev_ft_series_metadata:
