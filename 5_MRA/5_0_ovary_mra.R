@@ -933,7 +933,7 @@ p_mra <- ggplot(df_vol, aes(x = sig_x, y = abs_NES)) +
     hjust = 0, vjust = 1, size = 3
   ) +
   labs(
-    x     = "TF differential-expression score (signature_core)",
+    x     = "Signature score of the transcription factor (mean scaled statistic of the three sources)",
     y     = expression("|NES| (msVIPER)"),
     color = NULL
   ) +
