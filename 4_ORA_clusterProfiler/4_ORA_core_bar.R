@@ -30,7 +30,7 @@ out_dir <- file.path(base_dir, "4_ORA_clusterProfiler")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # thresholds (significance definition)
-P_CUTOFF   <- 0.01
+P_CUTOFF   <- 0.05  # BH-adjusted, as in 3_1_DGE_list_shared.R
 LFC_CUTOFF <- 1
 
 # ORA thresholds
@@ -66,7 +66,7 @@ deseq_sig_all <- function(df, source_name) {
   df %>%
     mutate(
       gene = clean_gene(Symbol),
-      is_sig = !is.na(pvalue) & pvalue < P_CUTOFF &
+      is_sig = !is.na(padj) & padj < P_CUTOFF &
         !is.na(log2FoldChange) & abs(log2FoldChange) > LFC_CUTOFF
     ) %>%
     filter(!is.na(gene), is_sig) %>%
@@ -81,7 +81,7 @@ geo_sig_all <- function(df) {
     ) %>%
     filter(
       !is.na(gene),
-      !is.na(p_raw), p_raw < P_CUTOFF
+      !is.na(p_adj), p_adj < P_CUTOFF
     ) %>%
     distinct(gene) %>%
     mutate(source = "GEO")

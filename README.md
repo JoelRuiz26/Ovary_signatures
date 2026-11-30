@@ -10,9 +10,9 @@ The workflow has three layers: (1) a consensus differential-expression signature
 
 ## Results in brief
 
-- Consensus signature: 698 genes significant in the three sources (382 up, 316 down; direction by agreement of at least two sources).
+- Consensus signature: 429 genes significant in the three sources at BH-adjusted p < 0.05 (RNA-seq contrasts also |log2FC| > 1; GEO: BH-adjusted RRA p-value); 232 up, 197 down; direction by agreement of at least two sources.
 - Master regulators: 2,436 regulons tested, 1,469 significant (BH-adjusted empirical p < 0.05); 227 above the elbow of the |NES| curve.
-- DepMap 24Q4, 58 ovarian epithelial tumor lines: 64 consensus genes with median gene effect ≤ −1; 69 regulators enriched in them (Fisher test against the consensus genes with dependency data); 21 candidate regulators that are themselves dependencies (median gene effect ≤ −0.5) and expressed in the same lines (median TPM ≥ 1): ACTL6A, AURKB, BIRC5, CCNA2, CDK1, CDK2, CENPA, CHAF1B, CHEK1, DNMT1, GMNN, H2AZ1, ILF2, MIS18BP1, PLK1, PTTG1, SRSF2, TAF5, TIMELESS, TTF2, WDHD1.
+- DepMap 24Q4, 58 ovarian epithelial tumor lines: 43 consensus genes with median gene effect ≤ −1; 56 regulators enriched in them (Fisher test against the consensus genes with dependency data); 16 candidate regulators that are themselves dependencies (median gene effect ≤ −0.5) and expressed in the same lines (median TPM ≥ 1): ACTL6A, AURKB, BIRC5, CCNA2, CDK1, CDK2, CENPA, CHEK1, GMNN, H2AZ1, MIS18BP1, PLK1, SRSF2, TAF5, TIMELESS, WDHD1.
 
 ## Layout and paths
 

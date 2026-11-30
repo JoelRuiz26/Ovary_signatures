@@ -94,10 +94,10 @@ MIN_JACCARD <- 0.15         # PRIMARY filter: only draw a ribbon if the Jaccard 
 # (as described in Results 5.3 / Discussion of the manuscript)
 
 modules <- list(
-  "G2/M & mitosis"            = c("PLK1", "CDK1", "AURKB", "CCNA2", "CDK2", "PTTG1"),
-  "Replication & checkpoint"  = c("CHEK1", "TIMELESS", "WDHD1", "GMNN", "CHAF1B"),
-  "Chromatin / centromere"    = c("ACTL6A", "CENPA", "H2AZ1", "DNMT1", "MIS18BP1"),
-  "Transcription / RNA"       = c("TAF5", "SRSF2", "ILF2", "TTF2"),
+  "G2/M & mitosis"            = c("PLK1", "CDK1", "AURKB", "CCNA2", "CDK2"),
+  "Replication & checkpoint"  = c("CHEK1", "TIMELESS", "WDHD1", "GMNN"),
+  "Chromatin / centromere"    = c("ACTL6A", "CENPA", "H2AZ1", "MIS18BP1"),
+  "Transcription / RNA"       = c("TAF5", "SRSF2"),
   "Survival / apoptosis"      = c("BIRC5")
 )
 

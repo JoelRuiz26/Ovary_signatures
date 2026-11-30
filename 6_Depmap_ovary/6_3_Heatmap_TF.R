@@ -32,7 +32,7 @@ length(Top_MR_DepMap) #54
 
 
 MR_DGE <- readRDS(file = paste0(BASE, "/6_Depmap_ovary/6_2_0_names_TF_DEG_TopNES.rds"))
-length(MR_DGE) #21
+length(MR_DGE)
 # 
 MR_DGE <- toupper(MR_DGE)
 

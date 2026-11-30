@@ -23,7 +23,7 @@ paths <- list(
 out_dir <- file.path(base_dir, "3_Consensus_DGE_analysis/3_2_DGE_volcano_plots")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-padj_cut <- 0.01
+padj_cut <- 0.05
 lfc_cut  <- 1
 TOP_N    <- 5   # <-- 5 Up y 5 Down por dataset
 

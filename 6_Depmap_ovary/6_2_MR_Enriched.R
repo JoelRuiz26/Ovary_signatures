@@ -127,7 +127,7 @@ length(results_sig$regulon) # 54 with -1 and 0.01
                             # 63  "  0.5  "  0.01 
 # Identify TFs that are also differentially expressed
 TF_DGE_DepMap <- results_sig %>% filter(regulon %in% df$gene) %>% pull(regulon)
-length(TF_DGE_DepMap) #21
+length(TF_DGE_DepMap)
 saveRDS(TF_DGE_DepMap, file = paste0(BASE, "/6_Depmap_ovary/6_2_0_names_TF_DEG_TopNES.rds"))
 
 # ============================================================

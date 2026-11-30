@@ -60,7 +60,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 vst_cache <- file.path(out_dir, "7_1_vst_core_GTEX.rds")
 
 # Significance thresholds (same as in the upstream scripts)
-P_CUTOFF   <- 0.01
+P_CUTOFF   <- 0.05  # BH-adjusted, as in 3_1_DGE_list_shared.R
 LFC_CUTOFF <- 1
 
 # Shared typography / final canvas (landscape figure)
@@ -139,7 +139,7 @@ deseq_sig <- function(df) {
     mutate(gene = clean_gene(Symbol)) %>%
     filter(
       !is.na(gene),
-      !is.na(pvalue), pvalue < P_CUTOFF,
+      !is.na(padj), padj < P_CUTOFF,
       !is.na(log2FoldChange), abs(log2FoldChange) > LFC_CUTOFF
     ) %>%
     pull(gene) %>%
@@ -149,7 +149,7 @@ deseq_sig <- function(df) {
 
 geo_sig <- GEO %>%
   mutate(gene = clean_gene(gene)) %>%
-  filter(!is.na(gene), !is.na(p_raw), p_raw < P_CUTOFF) %>%
+  filter(!is.na(gene), !is.na(p_adj), p_adj < P_CUTOFF) %>%
   pull(gene) %>%
   unique() %>%
   sort()
@@ -300,7 +300,7 @@ p_fano <- ggplot(fano_core, aes(x = list, y = fano_factor, fill = list)) +
 # ============================================================
 # 3) PANEL C | Volcano plots (TCGA-OV vs GTEx and vs AE)
 # ============================================================
-padj_cut     <- 0.01
+padj_cut     <- 0.05
 lfc_cut      <- 1
 TOP_N        <- 5
 max_neglog10 <- 301

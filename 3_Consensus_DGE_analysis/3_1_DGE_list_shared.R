@@ -43,7 +43,9 @@ DE_ae  <- read_rds_safe(paths$ae_deseq2)
 GEO    <- read_rds_safe(paths$geo_rra)
 
 # ===================== THRESHOLDS ===================== #
-P_CUTOFF   <- 0.01
+# BH-adjusted p in the three sources: DESeq2 padj for the RNA-seq contrasts and the
+# BH-adjusted RRA p-value for the GEO meta-analysis
+P_CUTOFF   <- 0.05
 LFC_CUTOFF <- 1
 
 # ===================== HELPERS ===================== #
@@ -62,8 +64,8 @@ deseq_sig_signed <- function(df, source_name) {
     mutate(
       gene = clean_gene(Symbol),
       direction = case_when(
-        !is.na(pvalue) & pvalue < P_CUTOFF & !is.na(log2FoldChange) & log2FoldChange >  LFC_CUTOFF ~ "up",
-        !is.na(pvalue) & pvalue < P_CUTOFF & !is.na(log2FoldChange) & log2FoldChange < -LFC_CUTOFF ~ "down",
+        !is.na(padj) & padj < P_CUTOFF & !is.na(log2FoldChange) & log2FoldChange >  LFC_CUTOFF ~ "up",
+        !is.na(padj) & padj < P_CUTOFF & !is.na(log2FoldChange) & log2FoldChange < -LFC_CUTOFF ~ "down",
         TRUE ~ NA_character_
       )
     ) %>%
@@ -80,7 +82,7 @@ geo_sig_signed <- function(df) {
     ) %>%
     filter(
       !is.na(gene),
-      !is.na(p_raw), p_raw < P_CUTOFF,
+      !is.na(p_adj), p_adj < P_CUTOFF,
       direction %in% c("up", "down")
     ) %>%
     distinct(gene, direction) %>%
@@ -90,8 +92,6 @@ geo_sig_signed <- function(df) {
 raw_sig <- deseq_sig_signed(DE_raw, "TCGA (ovary_GTEX_control)")
 ae_sig  <- deseq_sig_signed(DE_ae,  "TCGA (Reference_control)")
 geo_sig <- geo_sig_signed(GEO)
-#NOTE:
-#nrow(geo_sig) #p_raw [1] 1586  #p_Adj [1] 430
 
 # ===================== TABLE: GENES PRESENT IN >=2 SOURCES ===================== #
 # One vote per source per gene:
@@ -189,7 +189,7 @@ write_tsv(consensus_genes, out_genes)
 # The tables have one row per gene symbol x Ensembl id (MEMO1 and PAK6 have
 # two ids each), so genes are counted with n_distinct()
 print(consensus_genes %>% filter(n_sources == 3) %>% pull(gene) %>% n_distinct())
-#646 genes (648 rows)
+
 
 
 # ===================== VENN: SIGNIFICANT GENES    ==================== #
